@@ -9,8 +9,13 @@ void gameInit(GameVar* gameVar) {
 
 void gameLoop(GameVar* gameVar) {
     gameInputHandle(gameVar);
-    SDL_SetRenderDrawColor(gameVar->renderer, 0, 255, 0, 255);
+    SDL_SetRenderDrawColor(gameVar->renderer, 0, 0, 0, 255);
     SDL_RenderClear(gameVar->renderer);
+	SDL_SetRenderDrawColor(gameVar->renderer, 0, 255, 255, 255);
+	SDL_RenderFillRect(gameVar->renderer, &(SDL_Rect){0, 0, 40, 40});
+	SDL_RenderFillRect(gameVar->renderer, &(SDL_Rect){760, 0, 40, 40});
+	SDL_RenderFillRect(gameVar->renderer, &(SDL_Rect){0, 560, 40, 40});
+	SDL_RenderFillRect(gameVar->renderer, &(SDL_Rect){760, 560, 40, 40});
     SDL_RenderPresent(gameVar->renderer);
 }
 
